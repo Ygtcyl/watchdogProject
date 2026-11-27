@@ -1,0 +1,20 @@
+2026-11-24 22:13:16 [watchdog 2614] START    watchdog started: pid=2614, 3 worker(s), worker=./worker, log=watchdog.log, restart limit=3, shutdown timeout=5s
+2026-11-24 22:13:16 [watchdog 2614] SPAWN    worker alpha started: pid=2616 (restarts so far 0/3)
+2026-11-24 22:13:16 [watchdog 2614] SPAWN    worker beta started: pid=2617 (restarts so far 0/3)
+2026-11-24 22:13:16 [watchdog 2614] SPAWN    worker gamma started: pid=2618 (restarts so far 0/3)
+2026-11-24 22:13:17 [watchdog 2614] CRASH    worker alpha (pid=2616) terminated unexpectedly: killed by signal 9 (Killed) after 1s
+2026-11-24 22:13:17 [watchdog 2614] SCHEDULE worker alpha will be restarted in 1s (restart 1/3)
+2026-11-24 22:13:18 [watchdog 2614] RESTART  restarting worker alpha (restart 1/3)
+2026-11-24 22:13:18 [watchdog 2614] SPAWN    worker alpha started: pid=2623 (restarts so far 1/3)
+2026-11-24 22:13:26 [watchdog 2614] EXIT     worker gamma (pid=2618) finished normally (exited with code 0) after 10s; not restarted
+2026-11-24 22:13:27 [watchdog 2614] REPORT   status report requested (SIGUSR1): 3 worker(s), 2 alive
+2026-11-24 22:13:27 [watchdog 2614] REPORT     name=alpha      pid=2623    state=RUNNING         restarts=1/3 uptime=9s
+2026-11-24 22:13:27 [watchdog 2614] REPORT     name=beta       pid=2617    state=RUNNING         restarts=0/3 uptime=11s
+2026-11-24 22:13:27 [watchdog 2614] REPORT     name=gamma      pid=-       state=EXITED          restarts=0/3 uptime=-
+2026-11-24 22:13:28 [watchdog 2614] SHUTDOWN received SIGINT: stopping new launches, sending SIGTERM to 2 running worker(s), timeout 5s
+2026-11-24 22:13:28 [watchdog 2614] STOP     sent SIGTERM to worker alpha (pid=2623)
+2026-11-24 22:13:28 [watchdog 2614] STOP     sent SIGTERM to worker beta (pid=2617)
+2026-11-24 22:13:28 [watchdog 2614] STOPPED  worker beta (pid=2617) killed by signal 15 (Terminated) during shutdown; reaped
+2026-11-24 22:13:28 [watchdog 2614] STOPPED  worker alpha (pid=2623) killed by signal 15 (Terminated) during shutdown; reaped
+2026-11-24 22:13:28 [watchdog 2614] SHUTDOWN all workers terminated and reaped
+2026-11-24 22:13:28 [watchdog 2614] EXIT     watchdog exiting
